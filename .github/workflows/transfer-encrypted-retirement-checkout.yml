@@ -1,9 +1,9 @@
 name: Transfer encrypted retirement checkout
 
 on:
-  push:
+  pull_request:
     paths:
-      - .github/workflows/transfer-encrypted-retirement-checkout.yml
+      - .github/retirement-transfer-trigger
   workflow_dispatch:
 
 permissions:
