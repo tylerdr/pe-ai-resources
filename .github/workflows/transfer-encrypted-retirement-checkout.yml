@@ -18,10 +18,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          url='https://praxium-9cuat8oqw-sprinter.vercel.app/retirement-checkout-a0b496a8eecf01ec5ec134639be27cbf39c4a789.tar.gz.enc'
+          url='https://praxium-pglobrj4c-sprinter.vercel.app/retirement-checkout-e0baf3387bbef4ef3d0fb428.tar.gz.enc'
           curl --fail --location --retry 3 --retry-all-errors \
             --output retirement-checkout.tar.gz.enc "$url"
-          echo '65591f8eed50cc138d2e48ccc8452b481bd49125b3185a71dece11a4bfdac6af  retirement-checkout.tar.gz.enc' \
+          echo '0f190540545f1378624f66f8c0bccb59c7c828d134a6013ff7e9fbab04613757  retirement-checkout.tar.gz.enc' \
             | sha256sum --check --strict
 
       - name: Upload verified ciphertext
