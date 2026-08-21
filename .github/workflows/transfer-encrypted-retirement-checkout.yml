@@ -1,0 +1,34 @@
+name: Transfer encrypted retirement checkout
+
+on:
+  push:
+    paths:
+      - .github/workflows/transfer-encrypted-retirement-checkout.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download encrypted checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://praxium-9cuat8oqw-sprinter.vercel.app/retirement-checkout-a0b496a8eecf01ec5ec134639be27cbf39c4a789.tar.gz.enc'
+          curl --fail --location --retry 3 --retry-all-errors \
+            --output retirement-checkout.tar.gz.enc "$url"
+          echo '65591f8eed50cc138d2e48ccc8452b481bd49125b3185a71dece11a4bfdac6af  retirement-checkout.tar.gz.enc' \
+            | sha256sum --check --strict
+
+      - name: Upload verified ciphertext
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-retirement-checkout
+          path: retirement-checkout.tar.gz.enc
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
